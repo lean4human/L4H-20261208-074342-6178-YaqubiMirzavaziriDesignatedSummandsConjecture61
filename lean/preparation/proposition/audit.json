@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 1 the tuple contains one component and A_1 is the single marked partition count of Definition 2.1.",
+      "clause": "positive-tuple-count",
+      "conclusion": "Every positive k is tested in the biconditional.",
+      "definitions": "There are k indexed tuple components.",
+      "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+      "hypotheses": "The only restriction on the tuple length is positivity. Every positive residue class modulo 16 can occur.",
+      "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+      "quantifiers": "The implication 0 < k covers precisely k ≥ 1.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has the unique empty marking.",
+      "clause": "designated-occurrences",
+      "conclusion": "Different equal rows yield different markings as in Definition 2.1.",
+      "definitions": "Multiset.toFinset lists the sizes, and Fin of the multiplicity records which equal row is marked.",
+      "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+      "hypotheses": "A size occurs precisely when its multiplicity is positive.",
+      "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+      "quantifiers": "The marking function ranges over all part sizes present independently.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A component of size zero is the empty partition.",
+      "clause": "ordered-tuple-total",
+      "conclusion": "Indexed tuples retain order and have total size m.",
+      "definitions": "The antidiagonal lists all indexed component sizes summing to m.",
+      "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+      "hypotheses": "Zero component sizes are allowed.",
+      "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+      "quantifiers": "Each index in range k has exactly one component.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero coefficient is one.",
+      "clause": "cardinality",
+      "conclusion": "The count agrees with [q^m]F^k through the upstream coefficient bridge.",
+      "definitions": "Nat.card counts the finite type of marked tuples.",
+      "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+      "hypotheses": "The finite partition sets, mark choices and size assignments give finiteness.",
+      "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+      "quantifiers": "The count applies to every natural total size m.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the test uses A_k(3), and at e = 0 it tests divisibility by 1.",
+      "clause": "common-divisibility",
+      "conclusion": "The biconditional describes the entire set of common exponents.",
+      "definitions": "The proposition tests 2^e dividing A_k evaluated at 4n+3.",
+      "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+      "hypotheses": "Both n and e range over all natural numbers including zero. Theorem 3.12 uses the same starting index on this progression.",
+      "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+      "quantifiers": "All n are tested simultaneously for each e.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The general bound includes its endpoint and excludes larger exponents.",
+      "clause": "exact-exponent",
+      "conclusion": "A threshold of 3 gives largest common power 8. The other branch gives 2 to the valuation of A_k(3).",
+      "definitions": "Natural remainder selects the exceptional class and padicValNat gives the exponent at the first term.",
+      "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+      "hypotheses": "The first term is positive for each allowed k.",
+      "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+      "quantifiers": "The threshold applies to each positive k and every e.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64ba5d1a2bb50cb1508cd558cbf2b5995cc341674d154bb84a040ff638079d2a",
+  "repository": "lean4human/L4H-20261208-074342-6178-YaqubiMirzavaziriDesignatedSummandsConjecture61",
+  "reviewer_operation": "site-review-jOt3lHSPQTvmhq0F5xsT5654YJ0PCHuvNbXFoT31q2c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors cover the positive parameter, mark choices, ordered tuple and total size, its count, the entire progression and both exact-exponent branches. Comparing the original PDF and HTML anchors in v1 and v2, Definition 2.1 and Conjecture 6.1 agree. The frozen English manuscript, the bilingual publication and the exact Lean target preserve these clauses.",
+  "source_digest": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646",
+  "target_id": "proposition"
+}

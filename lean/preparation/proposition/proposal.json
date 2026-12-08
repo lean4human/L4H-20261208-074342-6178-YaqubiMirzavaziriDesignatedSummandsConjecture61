@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $k\\ge 1$",
+      "id": "positive-tuple-count",
+      "lean_fragment": "∀ k : ℕ, 0 < k → ∀ e : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each component, one actual occurrence is marked for every positive part size that occurs. Choosing different rows of the same length gives different markings.",
+      "id": "designated-occurrences",
+      "lean_fragment": "Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The components are ordered, and empty partitions are allowed. The total size is the sum of the component sizes.",
+      "id": "ordered-tuple-total",
+      "lean_fragment": "Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri61.MarkedPartition (sizes.1 i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "count the ordered $k$-tuples of partitions with designated summands of total size $m$.",
+      "id": "cardinality",
+      "lean_fragment": "Nat.card (YaqubiMirzavaziri61.MarkedTuple k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the largest power of two dividing every term $A_k(4n+3)$ for $n\\ge 0$",
+      "id": "common-divisibility",
+      "lean_fragment": "(∀ n : ℕ, 2 ^ e ∣ YaqubiMirzavaziri61.A k (4 * n + 3)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{cases}2^{v_2(A_k(3))}, & k\\not\\equiv 2\\pmod{16},\\\\8, & k\\equiv 2\\pmod{16}.\\end{cases}",
+      "id": "exact-exponent",
+      "lean_fragment": "e ≤ (if k % 16 = 2 then 3 else padicValNat 2 (YaqubiMirzavaziri61.A k 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-498a0677139a23e0e1cd098b9214a2eea5381ff1",
+  "reading": {
+    "en": {
+      "contribution": "The article states the exact common power for all positive k and singles out residue 2 modulo 16. Its Theorem 3.12 and Proposition 3.13 establish part of the conjecture. The fixed TrureTuring declaration gives both directions for all k and e.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1 and supplied the cited partial results. TrureTuring contributors proved the full conjecture in DesignatedSummandCongruence.result at the fixed commit. The Lean4Human adapter rewrites the cardinality and applies that declaration.",
+      "motivation": "The first term A_k(3) bounds the common dyadic divisibility of the whole progression. The conjecture identifies when that bound is sharp.",
+      "statement": "For every positive integer $k\\ge 1$, let $A_k(m)$ count the ordered $k$-tuples of partitions with designated summands of total size $m$. Show that the largest power of two dividing every term $A_k(4n+3)$ for $n\\ge 0$ is\n$$\n\\begin{cases}2^{v_2(A_k(3))}, & k\\not\\equiv 2\\pmod{16},\\\\8, & k\\equiv 2\\pmod{16}.\\end{cases}\n$$\nHere $v_2(a)$ is the exponent of two in the positive integer $a$. The progression starts at $n=0$, with $A_k(3)$.",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.1 on the exact power of two dividing designated-summand counts"
+    },
+    "zh": {
+      "contribution": "原文对每个正整数 k 给出精确公共二幂，并列出模 16 余 2 的例外类。定理 3.12 与命题 3.13 给出部分结论。固定版本的 TrureTuring 定理对所有 k 和 e 证明两个方向。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 提出猜想 6.1 并给出所引部分结果。TrureTuring 贡献者在固定提交的 DesignatedSummandCongruence.result 中证明完整猜想。Lean4Human 的解答改写计数后应用该声明。",
+      "motivation": "首项 A_k(3) 给出整条进程的公共二幂上界。该猜想确定这一上界何时达到。",
+      "statement": "对每个正整数 $k\\ge 1$，令 $A_k(m)$ 为总大小为 $m$ 的有序 $k$ 元标记分拆组数。证明序列 $A_k(4n+3)$（$n\\ge 0$）的最大公共二幂为\n$$\n\\begin{cases}2^{v_2(A_k(3))}, & k\\not\\equiv 2\\pmod{16},\\\\8, & k\\equiv 2\\pmod{16}.\\end{cases}\n$$\n其中 $v_2(a)$ 表示正整数 $a$ 中因子二的指数。进程从 $n=0$ 开始，首项为 $A_k(3)$。",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.1：标记分拆计数的最大公共二幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-074342-6178-YaqubiMirzavaziriDesignatedSummandsConjecture61",
+  "review_scope": {
+    "boundary_cases": "The first coefficient is at n = 0, and e = 0 tests 1. For k outside residue 2 modulo 16 the first coefficient sets the upper bound. In residue 2 modulo 16 the fixed proof uses n = 1, where A_k(7) is 8 modulo 16.",
+    "correspondence": {
+      "conclusion": "For every exponent e, universal divisibility by 2^e holds exactly when e is at most the claimed exponent. The exponent is v₂(A_k(3)) for k outside residue 2 modulo 16 and 3 in that residue.",
+      "correspondence": "Testing all e by a biconditional states the exact maximal common power. The marked tuple cardinality is the coefficient of F^k by the fixed marked_count_coeff theorem and the definitionally identical upstream tuple type.",
+      "definitions": "A_k(m) counts ordered tuples of marked partitions of total size m. A finite index in each multiplicity block chooses one actual occurrence independently. Finset.range k labels the components, the finitely supported antidiagonal fixes their total size, and Nat.card counts the finite tuple type.",
+      "hypotheses": "Every positive integer k is included. Both the progression index n and the exponent e range over the natural numbers. Empty components are included, and no restriction to odd parts is imposed.",
+      "reviewer": "site-review-jOt3lHSPQTvmhq0F5xsT5654YJ0PCHuvNbXFoT31q2c",
+      "scope": "This covers the whole of Conjecture 6.1. Theorem 3.12 gives selected lower bounds and Proposition 3.13 proves exactness in residue 6 modulo 8. Conjecture 6.2 concerns B_k with odd parts. Conjectures 6.3 and 6.4 concern separate powers of three, and Problem 6.5 asks for a statistic on a different progression.",
+      "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v1, Conjecture 6.1, §6, p. 19. Definition 2.1 is on p. 2. Version 2 retains both passages. Theorem 3.12 on p. 8 explicitly indexes the same progression by n ≥ 0."
+    },
+    "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+    "domains": "All sizes and progression indices are natural numbers. Each component is a partition of its size with one marked occurrence per positive part size. The test ranges over all e ≥ 0 and all k ≥ 1.",
+    "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+    "preparer": "site-publication-498a0677139a23e0e1cd098b9214a2eea5381ff1",
+    "reviewer": "site-review-jOt3lHSPQTvmhq0F5xsT5654YJ0PCHuvNbXFoT31q2c",
+    "source_sha256": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646",
+    "target_digest": "21ecb3d22a6352ad5b76be213d8e8fdf2890f96cb62a8e854836bb52779ed3aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "arXiv:2611.05623v1, §6, Conjecture 6.1, printed p. 19. Definitions of A_k and the n ≥ 0 generating series are in §2, Definition 2.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1. Their Theorem 3.12 gives lower bounds for three residue classes, and Proposition 3.13 gives the initial coefficient and proves exactness for k ≡ 6 (mod 8). The TrureTuring contributors prove the full conjecture in the cited fixed declaration. Degree three supplies sharpness outside the exceptional class. In the exceptional class their degree-seven congruence gives 8 modulo 16. This Lean4Human adaptation uses the same marked tuple type up to unfolding definitions and rewrites its natural cardinality as the upstream count.",
+    "revision": "498a0677139a23e0e1cd098b9214a2eea5381ff1",
+    "sha256": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646"
+  },
+  "source_digest": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646",
+  "sources": {
+    "README.md": {
+      "sha256": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple definitions follow TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\n   0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. -/\n\n/-- Choose one actual occurrence of each distinct part size. -/\ndef YaqubiMirzavaziri61.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions with total size `m`. Empty components are allowed. -/\ndef YaqubiMirzavaziri61.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri61.MarkedPartition (sizes.1 i.1)\n\n/-- The count `A_k(m)` in Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri61.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri61.MarkedTuple k m)\n\n/-- Yaqubi–Mirzavaziri, arXiv:2611.05623v1, Conjecture 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∀ e : ℕ,\n    (∀ n : ℕ, 2 ^ e ∣ YaqubiMirzavaziri61.A k (4 * n + 3)) ↔\n      e ≤ (if k % 16 = 2 then 3 else padicValNat 2 (YaqubiMirzavaziri61.A k 3))\n",
+    "state": "preparing",
+    "target_digest": "21ecb3d22a6352ad5b76be213d8e8fdf2890f96cb62a8e854836bb52779ed3aa"
+  },
+  "target_id": "proposition"
+}

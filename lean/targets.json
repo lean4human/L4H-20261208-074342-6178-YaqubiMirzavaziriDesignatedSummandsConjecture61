@@ -24,6 +24,30 @@
           "value": "该公式判明何时由首项决定整个进程的公共二幂，并确定例外剩余类的精确值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first coefficient is at n = 0, and e = 0 tests 1. For k outside residue 2 modulo 16 the first coefficient sets the upper bound. In residue 2 modulo 16 the fixed proof uses n = 1, where A_k(7) is 8 modulo 16.",
+        "correspondence": {
+          "conclusion": "For every exponent e, universal divisibility by 2^e holds exactly when e is at most the claimed exponent. The exponent is v₂(A_k(3)) for k outside residue 2 modulo 16 and 3 in that residue.",
+          "correspondence": "Testing all e by a biconditional states the exact maximal common power. The marked tuple cardinality is the coefficient of F^k by the fixed marked_count_coeff theorem and the definitionally identical upstream tuple type.",
+          "definitions": "A_k(m) counts ordered tuples of marked partitions of total size m. A finite index in each multiplicity block chooses one actual occurrence independently. Finset.range k labels the components, the finitely supported antidiagonal fixes their total size, and Nat.card counts the finite tuple type.",
+          "hypotheses": "Every positive integer k is included. Both the progression index n and the exponent e range over the natural numbers. Empty components are included, and no restriction to odd parts is imposed.",
+          "reviewer": "site-review-jOt3lHSPQTvmhq0F5xsT5654YJ0PCHuvNbXFoT31q2c",
+          "scope": "This covers the whole of Conjecture 6.1. Theorem 3.12 gives selected lower bounds and Proposition 3.13 proves exactness in residue 6 modulo 8. Conjecture 6.2 concerns B_k with odd parts. Conjectures 6.3 and 6.4 concern separate powers of three, and Problem 6.5 asks for a statistic on a different progression.",
+          "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v1, Conjecture 6.1, §6, p. 19. Definition 2.1 is on p. 2. Version 2 retains both passages. Theorem 3.12 on p. 8 explicitly indexes the same progression by n ≥ 0."
+        },
+        "dependencies": "Target.lean imports only Mathlib. The exact-target adapter uses Nat.card_eq_fintype_card and TrureTuring’s result at commit 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. At that commit marked_count_coeff identifies the upstream marked cardinality with Definition 2.1’s coefficient.",
+        "domains": "All sizes and progression indices are natural numbers. Each component is a partition of its size with one marked occurrence per positive part size. The test ranges over all e ≥ 0 and all k ≥ 1.",
+        "evidence": {
+          "audit_sha256": "26dec9326b14bd8f084678998a5df7d94e561f9edd72f9b93e6951d4a738eba2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64ba5d1a2bb50cb1508cd558cbf2b5995cc341674d154bb84a040ff638079d2a"
+        },
+        "nonvacuity": "For k ≥ 1 put a single part of size 3 in the first component and use empty partitions elsewhere. Thus A_k(3) is positive and its dyadic valuation is defined in the sense used in the source. The progression and every residue class of positive k are populated.",
+        "preparer": "site-publication-498a0677139a23e0e1cd098b9214a2eea5381ff1",
+        "reviewer": "site-review-jOt3lHSPQTvmhq0F5xsT5654YJ0PCHuvNbXFoT31q2c",
+        "source_sha256": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646",
+        "target_digest": "21ecb3d22a6352ad5b76be213d8e8fdf2890f96cb62a8e854836bb52779ed3aa"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "498a0677139a23e0e1cd098b9214a2eea5381ff1",
         "sha256": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21ecb3d22a6352ad5b76be213d8e8fdf2890f96cb62a8e854836bb52779ed3aa"
     }
   }

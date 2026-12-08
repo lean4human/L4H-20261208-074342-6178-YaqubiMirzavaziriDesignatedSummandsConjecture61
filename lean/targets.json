@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-074342-6178-YaqubiMirzavaziriDesignatedSummandsConjecture61",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k\\ge 1$, let $A_k(m)$ count the ordered $k$-tuples of partitions with designated summands of total size $m$. Show that the largest power of two dividing every term $A_k(4n+3)$ for $n\\ge 0$ is\n$$\n\\begin{cases}2^{v_2(A_k(3))}, & k\\not\\equiv 2\\pmod{16},\\\\8, & k\\equiv 2\\pmod{16}.\\end{cases}\n$$\nHere $v_2(a)$ is the exponent of two in the positive integer $a$. The progression starts at $n=0$, with $A_k(3)$.",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.1 on the exact power of two dividing designated-summand counts",
+          "value": "The formula identifies when the first coefficient controls the common divisibility of the progression and determines the exact common power in the exceptional residue class."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k\\ge 1$，令 $A_k(m)$ 为总大小为 $m$ 的有序 $k$ 元标记分拆组数。证明序列 $A_k(4n+3)$（$n\\ge 0$）的最大公共二幂为\n$$\n\\begin{cases}2^{v_2(A_k(3))}, & k\\not\\equiv 2\\pmod{16},\\\\8, & k\\equiv 2\\pmod{16}.\\end{cases}\n$$\n其中 $v_2(a)$ 表示正整数 $a$ 中因子二的指数。进程从 $n=0$ 开始，首项为 $A_k(3)$。",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.1：标记分拆计数的最大公共二幂",
+          "value": "该公式判明何时由首项决定整个进程的公共二幂，并确定例外剩余类的精确值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "arXiv:2611.05623v1, §6, Conjecture 6.1, printed p. 19. Definitions of A_k and the n ≥ 0 generating series are in §2, Definition 2.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed Conjecture 6.1. Their Theorem 3.12 gives lower bounds for three residue classes, and Proposition 3.13 gives the initial coefficient and proves exactness for k ≡ 6 (mod 8). The TrureTuring contributors prove the full conjecture in the cited fixed declaration. Degree three supplies sharpness outside the exceptional class. In the exceptional class their degree-seven congruence gives 8 modulo 16. This Lean4Human adaptation uses the same marked tuple type up to unfolding definitions and rewrites its natural cardinality as the upstream count.",
+        "revision": "498a0677139a23e0e1cd098b9214a2eea5381ff1",
+        "sha256": "9ed849f922f8a808e52b2577e97cd6cc1ecc36591f9021746d3b7b7af18b9646"
+      },
+      "state": "preparing",
+      "target_digest": "21ecb3d22a6352ad5b76be213d8e8fdf2890f96cb62a8e854836bb52779ed3aa"
+    }
+  }
 }
